@@ -44,6 +44,8 @@ The principles the code follows, and where it shows them:
 - **Keep going on an error.** A worker that is not ready answers each file with an error result instead of stopping the batch. — `Web_Front/src/wasmWorker.ts`
 - **Where it does not hold:** the manifest declares bus channels, but the screen speaks no MQTT.
 
+The wiki — [start here](Documentation/README.md): [PRINCIPLES](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [ARCHITECTURE](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [DELIVERY](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
