@@ -43,3 +43,7 @@ The principles the code follows, and where it shows them:
 - **One engine, two hosts.** The browser and the desktop build run the same Rust analyzer (`PROCESSOR.SampleAnalyzer`); only the shell differs. — `Web_Front/wasm_analyzer/Cargo.toml`
 - **Keep going on an error.** A worker that is not ready answers each file with an error result instead of stopping the batch. — `Web_Front/src/wasmWorker.ts`
 - **Where it does not hold:** the manifest declares bus channels, but the screen speaks no MQTT.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
