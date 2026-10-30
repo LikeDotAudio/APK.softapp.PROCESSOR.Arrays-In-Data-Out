@@ -12,4 +12,4 @@ Is `PROCESSOR.Arrays-In-Data-Out` deployed? Written by `.apk.scripts/smoke.py` f
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out`
 
-<!-- smoke:sig 2e883c9f0401 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 6e703fcc1c32 since 2026-10-30 12:51 EDT -->
