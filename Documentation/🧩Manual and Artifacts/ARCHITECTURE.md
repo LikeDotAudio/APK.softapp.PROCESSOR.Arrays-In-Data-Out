@@ -30,8 +30,7 @@ sub-group `0 · The Application`, class `execution`) and `README.md`. No code. T
 
 ## Data contract (from `display.json`)
 
-| Field | Value | True in code? |
-|---|---|---|
-| `arraysIn` | `file_handle_array`, `wav_pcm_buffer_array` | Yes. |
-| `dataOut` | `peak_sidecar_array`, `json_manifest_output` | Yes; the optional upload is not declared. |
-| `dataChannels` | `APK.audio/Gui/Display/ArraysInDataOut`, `apkos/scanalyzer/pipeline` | No MQTT is spoken; see [PRINCIPLES](../%F0%9F%8F%9BPhilosophy/PRINCIPLES.md). |
+`display.json` declares no `arraysIn`, `dataOut` or `dataChannels` (dropped by LOOSE-display-3:
+no code read them, and the front end speaks no MQTT). Its only messages out are the
+`{ apkos: 'scanalyzer', … }` `postMessage`s to the parent frame (`src/soloWindow.ts`); see
+[PRINCIPLES](../%F0%9F%8F%9BPhilosophy/PRINCIPLES.md).
