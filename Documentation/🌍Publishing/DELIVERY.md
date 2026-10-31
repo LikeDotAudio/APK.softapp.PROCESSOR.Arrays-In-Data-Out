@@ -4,17 +4,17 @@
 
 ## This repo
 
-Nothing to build: `display.json` and `README.md` ship as committed, in two places:
+Nothing to build: `README.md` and the wiki ship as committed (there is no `display.json` — the tile comes from the OS display `Scanalyzer_Scan`), in two places:
 
 - **The bench.** The repo is a submodule at `PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out`;
   the whole `PODS/POD.THIN/Softapps` tree is copied into the **web-static** image
-  (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile`), where the launcher reads
-  `display.json`. Storage-Portal (:8080) proxies `/APK:Softapps/` to it. After an edit:
+  (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile`), where the launcher walks it
+  and mirrors the OS display that names it. Storage-Portal (:8080) proxies `/APK:Softapps/` to it. After an edit:
   `up-stack.sh WEB.Frontend-Assets`.
 - **The public site.** A push of the APK.audio monorepo runs its `.github/workflows/ci.yml`,
   which FTPS-uploads the Softapps tree to https://apk.audio/APK:Softapps/ through
   `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py` (`.md` and `.py` are left out by
-  `deploy_excludes.py`, so only `display.json` lands).
+  `deploy_excludes.py`, so nothing of this repo lands; the tile is the OS's).
 
 ## The screen it opens
 
@@ -26,6 +26,14 @@ copies sources, not builds. Scanalyzer's public home is https://scanalyzer.like.
 
 ## Not automated
 
-- No CI in this repo; nothing checks that the `display.json` route resolves.
+- No CI in this repo (nothing here to check). That the OS display's `app` target resolves is a
+  monorepo smoke check (`.apk.scripts/smoke.py`, handoff filed 2026-10-30).
 - No test covers the scanalyze tab end to end; Scanalyzer's `npm test` runs unit tests only,
   and the monorepo CI runs no tests at all (its header says so).
+
+## Delivered from the 2026-10-30 audit
+
+- **The Scanalyzer's OS display owns the tile** — this repo's `display.json` (a second tile, id `Scanalyzer_ArraysInDataOut`, naming `SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/scanalyze`) is deleted, following the CAPTURE.Extractor / VISUALIZER.Examiner convention; the OS display `PODS/POD.THIN/OS/Scanalyzer Scan/display.json` (same page) is to name `"launcher": "APK:Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out"` (handoff filed to the root/OS owner). Until then the screen opens from the OS's own **Scanalyze** tile. README and wiki describe the folder as a launcher place.
+- **Stale manifest lines gone** — the README's `Arrays In` / `Data Out` / `Data Channels` lines are deleted with the "Manifest Metadata" section.
+- **Smoke check of the target** — there is no target in this repo any more to check; the target lives only in the OS display, and a check that every OS display's `app` file exists is a root `.apk.scripts/smoke.py` change (handoff filed).
+- **Walkthrough cut to a link** — the README's and PRINCIPLES' file-by-file Scanalyzer description is replaced by a link to SCANALYZER.Like.audio, which owns it.
