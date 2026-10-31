@@ -13,7 +13,7 @@ Nothing to build: `README.md` and the wiki ship as committed (there is no `displ
   `up-stack.sh WEB.Frontend-Assets`.
 - **The public site.** A push of the APK.audio monorepo runs its `.github/workflows/ci.yml`,
   which FTPS-uploads the Softapps tree to https://apk.audio/APK:Softapps/ through
-  `PODS/POD.THIN/WEB.Frontend-Assets/.apk.scripts/deploy.py` (`.md` and `.py` are left out by
+  `.apk.scripts/deploy.py (root)` (`.md` and `.py` are left out by
   `deploy_excludes.py`, so nothing of this repo lands; the tile is the OS's).
 
 ## The screen it opens
