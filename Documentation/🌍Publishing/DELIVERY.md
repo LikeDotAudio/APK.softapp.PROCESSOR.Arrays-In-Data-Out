@@ -38,3 +38,6 @@ copies sources, not builds. Scanalyzer's public home is https://scanalyzer.like.
 - **Smoke check of the target** — there is no target in this repo any more to check; the target lives only in the OS display, and a check that every OS display's `app` file exists is a root `.apk.scripts/smoke.py` change (handoff filed).
 - **Walkthrough cut to a link** — the README's and PRINCIPLES' file-by-file Scanalyzer description is replaced by a link to SCANALYZER.Like.audio, which owns it.
 - **PR-01 README header says what the folder is** (from the SDK/contracts audit) — `README.md:3` reads "Softapp launcher place — the screen lives in SCANALYZER.Like.audio/Web_Front (scanalyze tab)".
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
