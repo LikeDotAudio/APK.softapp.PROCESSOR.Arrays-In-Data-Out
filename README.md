@@ -1,9 +1,9 @@
 # 🔄 Arrays In & Data Out (`PROCESSOR.Arrays-In-Data-Out`)
 
-> **Type**: Softapp launcher place — the screen lives in SCANALYZER.Like.audio/Web_Front (scanalyze tab); this README and its wiki, no manifest and no code.
-> **The window**: OS display `Scanalyzer_Scan` — [`PODS/POD.THIN/OS/Scanalyzer Scan/display.json`](../../../OS/Scanalyzer%20Scan/display.json)
+> **Type**: Softapp launcher place, retired as a tile on 2026-11-11 — this README and its wiki only, no manifest and no code.
+> **The window**: the whole 🌌 Scanalyzer (OS display `Scanalyzer`), which opens on its **Scanalyze** tab.
 
-The Launch Pad shows a tile in this folder for the Scanalyzer's **Scanalyze** screen: pick a folder of audio (arrays in), run the WASM analyser over it, and get a `.PEAK` sidecar per file plus a library manifest (data out). The tile is **generated from the OS display**, not described here: `PODS/POD.THIN/OS/Scanalyzer Scan/display.json` says `"launcher": "APK:Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out"`, and the walker (`launcher_mirrors()` / `walk_project()` in `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`) takes that display's name, icon, description, group and stage as this folder's manifest, with `"route": "#/scanalyzer-scan"`. Opening the tile opens the OS window, which frames `APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/index.html?solo=1#/scanalyze`.
+Until 2026-11-11 the OS display `Scanalyzer_Scan` (🔭 Scanalyze) named this folder as its `launcher`, so the Launch Pad showed a tile here for the Scanalyzer's Scanalyze screen opened solo (`?solo=1#/scanalyze`). The owner saw it beside 🌌 Scanalyzer in Data Process › Scan and said they are "the same thing": the whole app already opens on that tab. The solo window was removed (root commit f584a82f9), so this folder no longer produces a tile. Its old display is in git history.
 
 How the screen works — what goes in, what comes out, and where in `Web_Front/` — is the Scanalyzer's to describe: [SCANALYZER.Like.audio](../../SCANALYZER_SUITE/SCANALYZER.Like.audio) and its wiki.
 
@@ -11,7 +11,7 @@ Until 2026-10-30 this folder carried its own `display.json` (id `Scanalyzer_Arra
 
 ## Change it
 
-Edit `PODS/POD.THIN/OS/Scanalyzer Scan/display.json` — the one source — then regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.OsApi/SRC/build_os_manifests.py`). Moving this folder means changing that display's `launcher`.
+To bring a tile back here, give an OS display `"launcher": "APK:Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out"` and regenerate the Launch Pad snapshot (`python3 PODS/POD.THIN/WEB.OsApi/SRC/build_os_manifests.py`).
 
 **Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.PROCESSOR.Arrays-In-Data-Out.git` — a submodule of the monorepo.
 
