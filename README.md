@@ -16,7 +16,7 @@ To bring a tile back here, give an OS display `"launcher": "APK:Softapps/PROCESS
 **Remote repository**: `https://github.com/LikeDotAudio/APK.softapp.PROCESSOR.Arrays-In-Data-Out.git` — a submodule of the monorepo.
 
 <!-- wiki:smoke -->
-**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+**Smoke test** — ❌ FAIL 0/1 since 2026-11-12 00:16 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
 
 ## 📚 Wiki
