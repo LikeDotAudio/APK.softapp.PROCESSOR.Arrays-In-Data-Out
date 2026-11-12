@@ -44,6 +44,8 @@ copies sources, not builds. Scanalyzer's public home is https://scanalyzer.like.
 From this repository's own commits (the commit message is the record):
 
 - README: the solo Scanalyze tile is retired; the whole Scanalyzer opens on that tab (owner 2026-11-11) (`a7472c2`)
+- wiki: lanes, README and smoke result refreshed (wiki.py + smoke.py) (`42defa0`)
+- docs(smoke): pass — results in the wiki (`083f61a`)
 
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
