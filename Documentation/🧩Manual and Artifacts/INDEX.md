@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — PROCESSOR.Arrays-In-Data-Out |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.PROCESSOR.Arrays-In-Data-Out — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — PROCESSOR.Arrays-In-Data-Out |
 <!-- /wiki:index -->
