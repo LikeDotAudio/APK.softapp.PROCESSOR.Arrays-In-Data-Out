@@ -4,22 +4,21 @@
 
 ## This repo
 
-Nothing to build: `README.md` and the wiki ship as committed (there is no `display.json` — the tile comes from the OS display `Scanalyzer_Scan`), in two places:
+Nothing to build: `README.md` and the wiki ship as committed (there is no `display.json` and, since 2026-11-11, no OS display names this folder), in two places:
 
 - **The bench.** The repo is a submodule at `PODS/POD.THIN/Softapps/PROCESSOR/PROCESSOR.Arrays-In-Data-Out`;
   the whole `PODS/POD.THIN/Softapps` tree is copied into the **web-static** image
-  (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile`), where the launcher walks it
-  and mirrors the OS display that names it. Storage-Portal (:8080) proxies `/APK:Softapps/` to it. After an edit:
+  (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/Dockerfile`), where the launcher walks it. Storage-Portal (:8080) proxies `/APK:Softapps/` to it. After an edit:
   `up-stack.sh WEB.Frontend-Assets`.
-- **The public site.** A push of the APK.audio monorepo runs its `.github/workflows/ci.yml`,
-  which FTPS-uploads the Softapps tree to https://apk.audio/APK:Softapps/ through
+- **The public site.** `.apk.scripts/deploy_all.py` (site `apk.audio`, root `.apk.deploy.ini`)
+  FTPS-uploads the Softapps tree to https://apk.audio/APK:Softapps/ through
   `.apk.scripts/deploy.py (root)` (`.md` and `.py` are left out by
   `deploy_excludes.py`, so nothing of this repo lands; the tile is the OS's).
 
 ## The screen it opens
 
-The tab ships with Scanalyzer. Its `Web_Front/dist/` is gitignored: the monorepo CI builds it
-("Build the Scanalyzer": two `wasm-pack` builds, `npm ci`, `npx vite build --base ./`, `tsc`
+The tab ships with Scanalyzer. Its `Web_Front/dist/` is gitignored: the root `.apk.deploy.ini` steps build it
+(two `wasm-pack` builds, `npm ci`, `npx vite build --base ./`, `tsc`
 skipped on purpose) before the upload. On the bench, `dist/` must be built on disk
 (`npm run build` in `PODS/POD.THIN/Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front`) before web-static is baked, because that image
 copies sources, not builds. Scanalyzer's public home is https://scanalyzer.like.audio.
@@ -29,7 +28,7 @@ copies sources, not builds. Scanalyzer's public home is https://scanalyzer.like.
 - No CI in this repo (nothing here to check). That the OS display's `app` target resolves is a
   monorepo smoke check (`.apk.scripts/smoke.py`, handoff filed 2026-10-30).
 - No test covers the scanalyze tab end to end; Scanalyzer's `npm test` runs unit tests only,
-  and the monorepo CI runs no tests at all (its header says so).
+  and the deploy runs no tests.
 
 ## Delivered from the 2026-10-30 audit
 
